@@ -1821,7 +1821,7 @@ with tab3:
             writer, sheet_name="3_범주화결과", index=False
         )
 ct_count = clean_excel_df(ct_count)
-        ct_count.to_excel(writer, sheet_name="4_참여자별범주분포")
+ct_count.to_excel(writer, sheet_name="4_참여자별범주분포")
             ct_count.to_excel(writer, sheet_name="4_참여자별범주분포")
 
     d1, d2 = st.columns(2)
