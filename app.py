@@ -1790,7 +1790,7 @@ with tab3:
         )
         clean_excel_df(df_codes).to_excel(writer, sheet_name="1_개방코딩", index=False)
         if state["pass_history"]:
-df_pass = pd.DataFrame(state["pass_history"]).rename(
+         df_pass = pd.DataFrame(state["pass_history"]).rename(
             columns={
                 "pass": "검토회차",
                 "phase": "분석단계",
