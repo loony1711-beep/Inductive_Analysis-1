@@ -1764,15 +1764,15 @@ with tab3:
     out_xlsx = BytesIO()
     with pd.ExcelWriter(out_xlsx, engine="openpyxl") as writer:
         if state["units"]:
-df_units = pd.DataFrame(state["units"]).rename(
-            columns={
-                "id": "단위ID",
-                "source_file": "출처파일",
-                "speaker": "참여자(화자)",
-                "text": "원문내용",
-            }
-        )
-        clean_excel_df(df_units).to_excel(writer, sheet_name="0_분석단위원문", index=False)
+    df_units = pd.DataFrame(state["units"]).rename(
+                columns={
+                    "id": "단위ID",
+                    "source_file": "출처파일",
+                    "speaker": "참여자(화자)",
+                    "text": "원문내용",
+                }
+            )
+            clean_excel_df(df_units).to_excel(writer, sheet_name="0_분석단위원문", index=False)
 
 
 
