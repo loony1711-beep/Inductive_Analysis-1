@@ -1825,7 +1825,7 @@ ct_count.to_excel(writer, sheet_name="4_참여자별범주분포")
 ct_count.to_excel(writer, sheet_name="4_참여자별범주분포")
 
 d1, d2 = st.columns(2)
-    with d1:
+with d1:
         st.download_button(
             "📊 엑셀 결과 파일 다운로드 (.xlsx)",
             data=out_xlsx.getvalue(),
