@@ -1772,7 +1772,7 @@ with tab3:
                     "text": "원문내용",
                 }
             )
-            clean_excel_df(df_units).to_excel(writer, sheet_name="0_분석단위원문", index=False)
+         clean_excel_df(df_units).to_excel(writer, sheet_name="0_분석단위원문", index=False)
 
 
 
