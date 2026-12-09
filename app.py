@@ -1816,7 +1816,7 @@ with tab3:
                                 }
                             )
             if flat_rows:
-df_cat = pd.DataFrame(flat_rows)
+             df_cat = pd.DataFrame(flat_rows)
         clean_excel_df(df_cat).to_excel(
             writer, sheet_name="3_범주화결과", index=False
         )
