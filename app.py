@@ -1833,7 +1833,7 @@ with d1:
             mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
             use_container_width=True,
         )
-    with d2:
+with d2:
         st.download_button(
             "🗂️ 프로젝트 백업 파일 다운로드 (.json)",
             data=json.dumps(state, ensure_ascii=False, indent=2),
