@@ -1777,7 +1777,7 @@ with tab3:
 
 
         if state["codes"]:
-df_codes = pd.DataFrame(state["codes"]).rename(
+         df_codes = pd.DataFrame(state["codes"]).rename(
             columns={
                 "code": "초기코드명",
                 "quote": "근거인용구",
