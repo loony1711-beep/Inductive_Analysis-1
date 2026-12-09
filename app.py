@@ -1788,7 +1788,7 @@ with tab3:
                 "count": "출현빈도",
             }
         )
-        clean_excel_df(df_codes).to_excel(writer, sheet_name="1_개방코딩", index=False)
+         clean_excel_df(df_codes).to_excel(writer, sheet_name="1_개방코딩", index=False)
         if state["pass_history"]:
          df_pass = pd.DataFrame(state["pass_history"]).rename(
             columns={
@@ -1799,7 +1799,7 @@ with tab3:
                 "errors": "오류여부",
             }
         )
-        clean_excel_df(df_pass).to_excel(writer, sheet_name="2_스캔로그", index=False)
+         clean_excel_df(df_pass).to_excel(writer, sheet_name="2_스캔로그", index=False)
         if state.get("categorization"):
             flat_rows = []
             for m in state["categorization"].get("main_categories", []):
