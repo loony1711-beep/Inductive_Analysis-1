@@ -14,7 +14,17 @@ import openai
 import pandas as pd
 import plotly.express as px
 import streamlit as st
+_ILLEGAL_XML_RE = re.compile(r"[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]")
 
+def clean_excel_df(df):
+    if df is None or getattr(df, "empty", True):
+        return df
+    cleaned = df.copy()
+    for col in cleaned.select_dtypes(include=["object", "string"]).columns:
+        cleaned[col] = cleaned[col].map(
+            lambda v: _ILLEGAL_XML_RE.sub("", v) if isinstance(v, str) else v
+        )
+    return cleaned
 # ---------------------------------------------------------
 # 1. 기본 설정 및 체크포인트 유틸리티
 # ---------------------------------------------------------
@@ -1754,36 +1764,42 @@ with tab3:
     out_xlsx = BytesIO()
     with pd.ExcelWriter(out_xlsx, engine="openpyxl") as writer:
         if state["units"]:
-            pd.DataFrame(state["units"]).rename(
-                columns={
-                    "id": "단위ID",
-                    "source_file": "출처파일",
-                    "speaker": "참여자(화자)",
-                    "text": "원문내용",
-                }
-            ).to_excel(writer, sheet_name="0_분석단위원문", index=False)
+df_units = pd.DataFrame(state["units"]).rename(
+            columns={
+                "id": "단위ID",
+                "source_file": "출처파일",
+                "speaker": "참여자(화자)",
+                "text": "원문내용",
+            }
+        )
+        clean_excel_df(df_units).to_excel(writer, sheet_name="0_분석단위원문", index=False)
+
+
+
         if state["codes"]:
-            pd.DataFrame(state["codes"]).rename(
-                columns={
-                    "code": "초기코드명",
-                    "quote": "근거인용구",
-                    "unit_id": "단위ID",
-                    "source_file": "출처파일",
-                    "speaker": "참여자(화자)",
-                    "pass_found": "발견회차",
-                    "count": "출현빈도",
-                }
-            ).to_excel(writer, sheet_name="1_개방코딩", index=False)
+df_codes = pd.DataFrame(state["codes"]).rename(
+            columns={
+                "code": "초기코드명",
+                "quote": "근거인용구",
+                "unit_id": "단위ID",
+                "source_file": "출처파일",
+                "speaker": "참여자(화자)",
+                "pass_found": "발견회차",
+                "count": "출현빈도",
+            }
+        )
+        clean_excel_df(df_codes).to_excel(writer, sheet_name="1_개방코딩", index=False)
         if state["pass_history"]:
-            pd.DataFrame(state["pass_history"]).rename(
-                columns={
-                    "pass": "검토회차",
-                    "phase": "분석단계",
-                    "total_codes": "누적코드수",
-                    "new_added": "신규추가수",
-                    "errors": "오류여부",
-                }
-            ).to_excel(writer, sheet_name="2_스캔로그", index=False)
+df_pass = pd.DataFrame(state["pass_history"]).rename(
+            columns={
+                "pass": "검토회차",
+                "phase": "분석단계",
+                "total_codes": "누적코드수",
+                "new_added": "신규추가수",
+                "errors": "오류여부",
+            }
+        )
+        clean_excel_df(df_pass).to_excel(writer, sheet_name="2_스캔로그", index=False)
         if state.get("categorization"):
             flat_rows = []
             for m in state["categorization"].get("main_categories", []):
@@ -1800,10 +1816,12 @@ with tab3:
                                 }
                             )
             if flat_rows:
-                pd.DataFrame(flat_rows).to_excel(
-                    writer, sheet_name="3_범주화결과", index=False
-                )
-        if ct_count is not None:
+df_cat = pd.DataFrame(flat_rows)
+        clean_excel_df(df_cat).to_excel(
+            writer, sheet_name="3_범주화결과", index=False
+        )
+ct_count = clean_excel_df(ct_count)
+        ct_count.to_excel(writer, sheet_name="4_참여자별범주분포")
             ct_count.to_excel(writer, sheet_name="4_참여자별범주분포")
 
     d1, d2 = st.columns(2)
